@@ -5,7 +5,7 @@
 - Load balancer routing with HAProxy using round-robin method
 - Automatic failover on server failure
 ## Run The System:
-git clone https://github.com/tech-dipesh/load_balancer_solution.git
+git clone https://github.com/tech-dipesh/load_balancer_assignment_solution.git
 cd load_balancer_solution
 docker compose up -d (Needs to Docker Setup on the Local System)
 > **Note:** Docker needs to be installed and running on your local system
@@ -14,7 +14,7 @@ docker compose up -d (Needs to Docker Setup on the Local System)
 `curl http://localhost:8080`
 ### Run With Reliable Test:
 ``` bash
- for i in {1...100}:do curl http://localhsot:8080; done
+ for i in {1..100}; do curl http://localhost:8080; done
 ```
 ## Result:
 <h1>Server 1</h1>
