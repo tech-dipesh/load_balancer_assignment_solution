@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  server1:
+    image: nginx:alpine
+    container_name: server-1
+    volumes:
+      - ./server1:/usr/share/nginx/html:ro
+    networks:
+      - lb_network
+
+  server2:
+    image: nginx:alpine
+    container_name: server-2
+    volumes:
+      - ./server2:/usr/share/nginx/html:ro
+    networks:
+      - lb_network
+  ## Runnning a load balancer
+  haproxy:
+    image: haproxy:alpine
+    container_name: load-balancer
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports:
+      - "8080:80"
+      - "8081:80"
+    networks:
+      - lb_network
+    depends_on:
+      - server1
+      - server2
+networks:
+  lb_network:
+    driver: bridge
